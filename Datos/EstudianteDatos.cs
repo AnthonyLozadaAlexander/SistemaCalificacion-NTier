@@ -6,14 +6,17 @@ using Entidades;
 
 namespace Datos {
     public class EstudianteDatos {
-        private int siguienteID = 0;
-        private static List<Estudiante> EstudiantesDatos = new List<Estudiante>();
-        public void Guardar(String nombre, Double nota) {
-            siguienteID++;
-            EstudiantesDatos.Add(new Estudiante(siguienteID, nombre, nota));
-        }
+        private static int siguienteID = 0;
+        private static readonly List<Estudiante> EstudiantesDatos = new List<Estudiante>();
 
-        public List<Estudiante> ListaE() => EstudiantesDatos;
+        private static int nuevoID() => EstudiantesDatos.Count == 0 ? 1 : EstudiantesDatos.Max(e => e.ID) + 1;
+
+
+        public List<Estudiante> ListaE() => new List<Estudiante>(EstudiantesDatos); // copia de la lista original
+        public void Guardar(String nombre, Double nota) {
+            
+            EstudiantesDatos.Add(new Estudiante(nuevoID(), nombre, nota));
+        }
 
         public int consultarID(string nombre) {
             var id = (from e in EstudiantesDatos where e.Nombre == nombre select e.ID).FirstOrDefault();
@@ -27,8 +30,7 @@ namespace Datos {
                            where e.ID == ID
                            select e).FirstOrDefault();
 
-            if(Estudiante != null) {
-                
+            if(Estudiante != null) {   
                 Estudiante.Nota = nota;
                 actualizado = true;
             }
