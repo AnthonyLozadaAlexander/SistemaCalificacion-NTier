@@ -12,6 +12,7 @@ namespace Estudiantes {
     public partial class Formulario : Form {
         public Formulario() {
             InitializeComponent();
+            CenterToScreen();
         }
     }
 }
