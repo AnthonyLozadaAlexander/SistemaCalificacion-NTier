@@ -6,31 +6,32 @@ using Entidades;
 
 namespace Datos {
     public class EstudianteDatos {
-        private static int siguienteID = 0;
+        
         private static readonly List<Estudiante> EstudiantesDatos = new List<Estudiante>();
 
-        private static int nuevoID() => EstudiantesDatos.Count == 0 ? 1 : EstudiantesDatos.Max(e => e.ID) + 1;
-
+        private static int idSiguiente;
 
         public List<Estudiante> ListaE() => new List<Estudiante>(EstudiantesDatos); // copia de la lista original
+
         public void Guardar(String nombre, Double nota) {
             
-            EstudiantesDatos.Add(new Estudiante(nuevoID(), nombre, nota));
+            EstudiantesDatos.Add(new Estudiante(++idSiguiente, nombre, nota));
         }
 
-        public int consultarID(string nombre) {
+        public int ConsultarID(string nombre) {
             var id = (from e in EstudiantesDatos where e.Nombre == nombre select e.ID).FirstOrDefault();
 
              return id;
         }
 
-        public bool actualizar(int ID, double nota) {
+        public bool Actualizar(int ID, string nombre, double nota) {
             bool actualizado = false;
             var Estudiante = (from e in EstudiantesDatos
                            where e.ID == ID
                            select e).FirstOrDefault();
 
-            if(Estudiante != null) {   
+            if(Estudiante != null) {
+                Estudiante.Nombre = nombre;
                 Estudiante.Nota = nota;
                 actualizado = true;
             }
@@ -38,7 +39,7 @@ namespace Datos {
             return actualizado;
         }
 
-        public bool eliminar(int ID) {
+        public bool Eliminar(int ID) {
             bool eliminado = false;
 
             var Estudiante = (from e in EstudiantesDatos
