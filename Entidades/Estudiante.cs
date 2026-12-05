@@ -19,8 +19,8 @@ namespace Entidades {
         public int ID { get => ID_; set => ID_ = value; }
 
         public override string ToString() => $"ID[{ID}] {Environment.NewLine}" +
-            $" Nombre: {nombre} {Environment.NewLine}" +
-            $" Nota: {nota}";
+            $"Nombre: {nombre} {Environment.NewLine}" +
+            $"Nota: {nota} {Environment.NewLine}";
 
     }
 }
