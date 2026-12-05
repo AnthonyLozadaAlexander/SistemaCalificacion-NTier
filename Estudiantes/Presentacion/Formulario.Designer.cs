@@ -33,6 +33,8 @@
             this.txtNombre = new System.Windows.Forms.TextBox();
             this.txtNota = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
+            this.txtInformacion = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.tablaE)).BeginInit();
             this.SuspendLayout();
             // 
@@ -40,9 +42,9 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Cascadia Code", 11.78182F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(81, 114);
+            this.label1.Location = new System.Drawing.Point(102, 116);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(76, 24);
+            this.label1.Size = new System.Drawing.Size(78, 25);
             this.label1.TabIndex = 0;
             this.label1.Text = "Nombre";
             // 
@@ -50,9 +52,9 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Cascadia Code", 11.78182F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(93, 202);
+            this.label3.Location = new System.Drawing.Point(111, 199);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(54, 24);
+            this.label3.Size = new System.Drawing.Size(56, 25);
             this.label3.TabIndex = 2;
             this.label3.Text = "Nota";
             // 
@@ -74,6 +76,7 @@
             this.btnConsultar.TabIndex = 4;
             this.btnConsultar.Text = "Consultar";
             this.btnConsultar.UseVisualStyleBackColor = true;
+            this.btnConsultar.Click += new System.EventHandler(this.btnConsultar_Click);
             // 
             // btnEliminar
             // 
@@ -105,14 +108,14 @@
             // 
             // txtNombre
             // 
-            this.txtNombre.Location = new System.Drawing.Point(63, 155);
+            this.txtNombre.Location = new System.Drawing.Point(84, 155);
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(124, 25);
             this.txtNombre.TabIndex = 8;
             // 
             // txtNota
             // 
-            this.txtNota.Location = new System.Drawing.Point(65, 239);
+            this.txtNota.Location = new System.Drawing.Point(86, 239);
             this.txtNota.Name = "txtNota";
             this.txtNota.Size = new System.Drawing.Size(124, 25);
             this.txtNota.TabIndex = 10;
@@ -121,11 +124,29 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Cascadia Code", 13.74545F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(148, 49);
+            this.label2.Location = new System.Drawing.Point(162, 48);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(336, 28);
             this.label2.TabIndex = 11;
             this.label2.Text = "Monitoreo De Calificaciones";
+            // 
+            // txtInformacion
+            // 
+            this.txtInformacion.Location = new System.Drawing.Point(239, 155);
+            this.txtInformacion.Multiline = true;
+            this.txtInformacion.Name = "txtInformacion";
+            this.txtInformacion.Size = new System.Drawing.Size(340, 109);
+            this.txtInformacion.TabIndex = 12;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Cascadia Code", 11.78182F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.Location = new System.Drawing.Point(334, 116);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(133, 25);
+            this.label4.TabIndex = 13;
+            this.label4.Text = "Informacion";
             // 
             // Formulario
             // 
@@ -133,6 +154,8 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.ClientSize = new System.Drawing.Size(670, 774);
+            this.Controls.Add(this.label4);
+            this.Controls.Add(this.txtInformacion);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.txtNota);
             this.Controls.Add(this.txtNombre);
@@ -165,6 +188,8 @@
         private System.Windows.Forms.TextBox txtNombre;
         private System.Windows.Forms.TextBox txtNota;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.TextBox txtInformacion;
+        private System.Windows.Forms.Label label4;
     }
 }
 

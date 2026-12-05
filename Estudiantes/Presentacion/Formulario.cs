@@ -1,10 +1,12 @@
-﻿using Negocios;
+﻿using Entidades;
+using Negocios;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -19,7 +21,10 @@ namespace Estudiantes {
             actualizarTabla();
         }
 
+        private Estudiante seleccionadoE => tablaE.CurrentRow?.DataBoundItem as Estudiante; // la seleccion de una fila me la devuelve como objeto estudiante
+
         public void configurarTabla() {
+            tablaE.ReadOnly = true;
             tablaE.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
@@ -39,11 +44,26 @@ namespace Estudiantes {
 
             registro = negocio.Registrar(nombre, nota);
             if (registro) {
+                actualizarTabla();
+                limpiar();
                 MessageBox.Show("Registro Exitoso", "REGISTRO");
             }
             else {
                 MessageBox.Show("Registro No Valido", "REGISTRO");
             }
+        }
+
+        private void btnConsultar_Click(object sender, EventArgs e) {
+            Estudiante E = seleccionadoE;
+            if(E != null) {
+                txtInformacion.Text = E.ToString();
+            }
+
+        }
+
+        private void limpiar() {
+            txtNota.Clear();
+            txtNombre.Clear();
         }
     }
 }
