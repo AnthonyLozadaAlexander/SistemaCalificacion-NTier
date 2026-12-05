@@ -84,6 +84,10 @@
       <Project>{a51b1949-e3cf-43a7-baf3-cad8831cf688}</Project>
       <Name>Negocios</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Entidades\Entidades.csproj">
+      <Project>{7cbcf65f-ecc4-4369-9493-d01aa8ab9c8f}</Project>
+      <Name>Entidades</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
