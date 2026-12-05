@@ -29,7 +29,21 @@ namespace Estudiantes {
         }
 
         private void btnRegistrar_Click(object sender, EventArgs e) {
+            bool registro = false;
+            string nombre = txtNombre.Text;
 
+            if (!Double.TryParse(txtNota.Text, out double nota)){ // valida
+                MessageBox.Show("Nota Invalida", "REGISTRO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            registro = negocio.Registrar(nombre, nota);
+            if (registro) {
+                MessageBox.Show("Registro Exitoso", "REGISTRO");
+            }
+            else {
+                MessageBox.Show("Registro No Valido", "REGISTRO");
+            }
         }
     }
 }
