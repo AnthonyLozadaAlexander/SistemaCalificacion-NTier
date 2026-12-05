@@ -1,4 +1,5 @@
 ﻿using Entidades;
+using Estudiantes.Presentacion;
 using Negocios;
 using System;
 using System.Collections.Generic;
@@ -69,15 +70,37 @@ namespace Estudiantes {
 
         private void btnEliminar_Click(object sender, EventArgs e) {
             Estudiante E = seleccionadoE;
+            bool elim = false;
             if(E != null) {
                 DialogResult op = MessageBox.Show("Desea Eliminar?", "Confirmacion", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                 if(op == DialogResult.Yes) {
-                    negocio.Eliminar(E.ID);
-                    actualizarTabla();
-                    limpiar();
+                    elim = negocio.Eliminar(E.ID);
+                    if (elim) {
+                        actualizarTabla();
+                        limpiar();
+                        MessageBox.Show("Eliminado Con Exito");
+                    }
+                    
+                    
                 }
                 
+            }
+        }
+
+        private void btnModificar_Click(object sender, EventArgs e) {
+            Estudiante E = seleccionadoE;
+            bool mod = false;
+            using (FrmModificar frm = new FrmModificar(E)){
+
+                if(frm.ShowDialog() == DialogResult.OK) {
+                    mod = negocio.Modificar(E.ID, frm.Nombre, frm.Nota);
+                    if (mod) {
+                        actualizarTabla();
+                        MessageBox.Show("Modificado Con Exito");
+                    }
+                    
+                }
             }
         }
     }
