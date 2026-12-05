@@ -30,20 +30,22 @@ namespace Negocios {
                 return false; // invalido
             }
 
-            datos.Actualizar(id, nombre, nota);
-            return true;
+            return datos.Actualizar(id, nombre, nota);
+            
         }
 
         public bool Eliminar(int id) {
             if (id <= 0) {
-                datos.Eliminar(id);
-                return true;
+                
+                return false;
             }
 
-            return false;
+            return datos.Eliminar(id);
         }
 
         public Estudiante Consultar(int id) {
+
+            // devuelve el primero que encuentre por ID
             Estudiante consulta = datos.ListaE().FirstOrDefault(e => e.ID == id);
             return consulta;
         }
