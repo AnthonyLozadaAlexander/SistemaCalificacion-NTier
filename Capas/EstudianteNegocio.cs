@@ -20,19 +20,23 @@ namespace Negocios {
 
         }
 
-        public bool Modificar(int id, double nota) {
+        public bool Modificar(int id, string nombre, double nota) {
             
-            if (id == null || (nota < 0 || nota > 10)) {
+            if (id <= 0 || (nota < 0 || nota > 10)) {
                 return false; // invalido
             }
 
-            datos.actualizar(id, nota);
+            if (String.IsNullOrWhiteSpace(nombre)) {
+                return false; // invalido
+            }
+
+            datos.Actualizar(id, nombre, nota);
             return true;
         }
 
         public bool Eliminar(int id) {
-            if (id != null) {
-                datos.eliminar(id);
+            if (id <= 0) {
+                datos.Eliminar(id);
                 return true;
             }
 
@@ -44,13 +48,7 @@ namespace Negocios {
             return consulta;
         }
 
-        public String listarEstudiantes() {
-            StringBuilder sb = new StringBuilder();
-            foreach(Estudiante e in datos.ListaE()) {
-                sb.AppendLine(e.ToString());
-            }
-
-            return sb.ToString();
-        }
+        
+        public List<Estudiante> obtenerLista() => datos.ListaE();
     }
 }
