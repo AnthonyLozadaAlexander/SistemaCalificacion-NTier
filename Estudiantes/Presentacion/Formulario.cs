@@ -24,7 +24,7 @@ namespace Estudiantes {
         private Estudiante seleccionadoE => tablaE.CurrentRow?.DataBoundItem as Estudiante; // la seleccion de una fila me la devuelve como objeto estudiante
 
         public void configurarTabla() {
-            tablaE.ReadOnly = true;
+            tablaE.ReadOnly = true; // la tabla no se pueda modificar
             tablaE.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         }
 
@@ -64,6 +64,21 @@ namespace Estudiantes {
         private void limpiar() {
             txtNota.Clear();
             txtNombre.Clear();
+            txtInformacion.Clear();
+        }
+
+        private void btnEliminar_Click(object sender, EventArgs e) {
+            Estudiante E = seleccionadoE;
+            if(E != null) {
+                DialogResult op = MessageBox.Show("Desea Eliminar?", "Confirmacion", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if(op == DialogResult.Yes) {
+                    negocio.Eliminar(E.ID);
+                    actualizarTabla();
+                    limpiar();
+                }
+                
+            }
         }
     }
 }
